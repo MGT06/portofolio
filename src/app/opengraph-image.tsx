@@ -5,8 +5,6 @@ export const alt = `${profile.name} – ${profile.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Gambar pratinjau saat tautan dibagikan (LinkedIn, WhatsApp, dll).
-// Memakai warna yang sama dengan situs.
 export default function OpengraphImage() {
   return new ImageResponse(
     (

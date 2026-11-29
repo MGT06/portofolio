@@ -9,7 +9,6 @@
   --color-line: #dde6df;
 }
 
-/* Font dimuat lewat next/font (lihat layout.tsx), yang menyediakan variabel CSS berikut. */
 @theme inline {
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;

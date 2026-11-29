@@ -8,8 +8,6 @@ export function generateStaticParams() {
   return projects.map((p) => ({ slug: slugify(p.title) }));
 }
 
-// Gambar pratinjau per proyek, dipakai saat halaman proyek dibagikan
-// (LinkedIn, WhatsApp, dll). Warna sama dengan situs.
 export async function GET(_req: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const project = projects.find((p) => slugify(p.title) === slug);

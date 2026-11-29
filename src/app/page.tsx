@@ -8,7 +8,6 @@ import Contact from "@/components/Contact";
 import { profile } from "@/data";
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
 
-// Dibangun ulang otomatis tiap 24 jam agar tahun di footer tidak basi.
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
@@ -26,6 +25,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: profile.name,
+  alternateName: "Given",
   jobTitle: profile.role,
   description: profile.tagline,
   url: SITE_URL,
