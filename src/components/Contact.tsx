@@ -1,5 +1,8 @@
+"use client";
+
 import { useState } from "react";
-import { profile } from "../data";
+import type { ChangeEvent, SubmitEvent } from "react";
+import { profile } from "@/data";
 import SectionHeading from "./SectionHeading";
 
 const inputClass =
@@ -8,13 +11,11 @@ const inputClass =
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
 
-  const update = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+  const update = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
-  // Opens the visitor's email app with the message pre-filled.
-  // Swap for Formspree / EmailJS / your own API when you're ready.
-  const onSubmit = (e) => {
+  const onSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log("a")
     const subject = encodeURIComponent(`Portfolio message from ${form.name}`);
     const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
@@ -100,7 +101,7 @@ export default function Contact() {
               <textarea
                 id="message"
                 name="message"
-                rows="5"
+                rows={5}
                 required
                 value={form.message}
                 onChange={update}
