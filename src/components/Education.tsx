@@ -1,4 +1,4 @@
-import { education, certifications } from "../data";
+import { education, certifications } from "@/data";
 import SectionHeading from "./SectionHeading";
 
 export default function Education() {
@@ -20,8 +20,8 @@ export default function Education() {
                 <h3 className="mt-3 font-display text-xl font-semibold">{e.degree}</h3>
                 <p className="text-muted">{e.school}</p>
                 <ul className="mt-4 list-disc space-y-1 pl-5 text-sm text-muted marker:text-accent">
-                  {e.highlights.map((h, i) => (
-                    <li key={i}>{h}</li>
+                  {e.highlights.map((h, j) => (
+                    <li key={j}>{h}</li>
                   ))}
                 </ul>
               </li>

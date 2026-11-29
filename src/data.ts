@@ -1,4 +1,66 @@
-export const profile = {
+export interface Profile {
+  name: string;
+  role: string;
+  tagline: string;
+  location: string;
+  email: string;
+  github: string;
+  linkedin: string;
+  photo: string;
+  cvUrl: string;
+  availability: string;
+}
+
+export interface About {
+  paragraphs: string[];
+  stats: { value: string; label: string }[];
+}
+
+export interface ProjectLink {
+  label: string;
+  url: string;
+}
+
+export interface Project {
+  title: string;
+  role: string;
+  summary: string;
+  overview: string;
+  features: string[];
+  challenges: string;
+  results: string[];
+  period: string;
+  stack: string[];
+  links: ProjectLink[];
+}
+
+export interface SkillGroup {
+  group: string;
+  items: string[];
+}
+
+export interface Experience {
+  period: string;
+  title: string;
+  place: string;
+  note: string;
+}
+
+export interface Education {
+  degree: string;
+  school: string;
+  period: string;
+  gpa: string;
+  highlights: string[];
+}
+
+export interface Certification {
+  name: string;
+  issuer: string;
+  year: string;
+}
+
+export const profile: Profile = {
   name: "Marianus Given Talenta",
   role: "Full-Stack Web Developer",
   tagline:
@@ -12,9 +74,9 @@ export const profile = {
   availability: "Open to opportunities",
 };
 
-export const about = {
+export const about: About = {
   paragraphs: [
-    "I'm a Full-Stack Web Developer who builds end-to-end web applications, using React.js, Redux Toolkit, and Tailwind CSS on the frontend and Go (Gin), PostgreSQL, Redis, Laravel, and Python (Flask) on the backend.",
+    "I go by Given. I'm a Full-Stack Web Developer who builds end-to-end web applications, using React.js, Redux Toolkit, and Tailwind CSS on the frontend and Go (Gin), PostgreSQL, Redis, Laravel, and Python (Flask) on the backend.",
     "I have hands-on experience integrating payment gateways (Xendit and Midtrans) and led a 4-person team as Project Manager on a digital wallet application. I'm eager to collaborate with a professional team to deliver robust and impactful digital solutions.",
   ],
   stats: [
@@ -24,7 +86,7 @@ export const about = {
   ],
 };
 
-export const projects = [
+export const projects: Project[] = [
   {
     title: "Digital Wallet Web Application",
     role: "Project Manager & Backend Developer",
@@ -127,7 +189,7 @@ export const projects = [
   },
 ];
 
-export const skills = [
+export const skills: SkillGroup[] = [
   {
     group: "Frontend",
     items: [
@@ -189,7 +251,7 @@ export const skills = [
   },
 ];
 
-export const experience = [
+export const experience: Experience[] = [
   {
     period: "Aug 2025 – Oct 2025",
     title: "SEO Student Intern",
@@ -198,10 +260,10 @@ export const experience = [
   },
 ];
 
-export const education = [
+export const education: Education[] = [
   {
     degree: "Fullstack Web Developer",
-    school: "Koda Tech Academy, Bogor, Indonesia",
+    school: "Koda Tech Academy, Kab. Bogor, Indonesia",
     period: "Jul 2026 – Oct 2026",
     gpa: "",
     highlights: [
@@ -223,7 +285,7 @@ export const education = [
   },
 ];
 
-export const certifications = [
+export const certifications: Certification[] = [
   { name: "Learning the Basics of Web Programming", issuer: "Dicoding Indonesia", year: "2026" },
   { name: "Bootcamp Web Developer", issuer: "Nusacodes", year: "2024" },
   { name: "Workshop Basic Web Development", issuer: "Dunia Coding", year: "2023" },

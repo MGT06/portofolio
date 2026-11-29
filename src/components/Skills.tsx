@@ -1,4 +1,4 @@
-import { skills, experience } from "../data";
+import { skills, experience } from "@/data";
 import SectionHeading from "./SectionHeading";
 
 export default function Skills() {
@@ -12,9 +12,9 @@ export default function Skills() {
             <div key={i}>
               <h3 className="mb-3 font-display text-lg font-semibold">{g.group}</h3>
               <ul className="flex flex-wrap gap-2">
-                {g.items.map((item, i) => (
+                {g.items.map((item, j) => (
                   <li
-                    key={i}
+                    key={j}
                     className="rounded-lg border border-line bg-white px-3 py-1.5 text-sm font-medium text-ink"
                   >
                     {item}

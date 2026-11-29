@@ -1,10 +1,7 @@
-import { useState } from "react";
-import { profile } from "../data";
+import Image from "next/image";
+import { profile } from "@/data";
 
 export default function Hero() {
-  const [photoFailed, setPhotoFailed] = useState(false);
-  const showPhoto = Boolean(profile.photo) && !photoFailed;
-  console.log(profile.photo)
   const initials = profile.name
     .split(" ")
     .map((w) => w[0])
@@ -69,13 +66,14 @@ export default function Hero() {
               className="absolute -right-3 -top-3 h-full w-full rounded-3xl border-2 border-accent/40"
               aria-hidden="true"
             />
-            {showPhoto ? (
-              <img
+            {profile.photo ? (
+              <Image
                 src={profile.photo}
                 alt={`Portrait of ${profile.name}`}
-                width="400"
-                height="400"
-                onError={() => setPhotoFailed(true)}
+                width={400}
+                height={400}
+                sizes="320px"
+                priority
                 className="relative aspect-square w-full rounded-3xl bg-secondary object-cover object-center shadow-sm"
               />
             ) : (

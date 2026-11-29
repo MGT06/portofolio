@@ -1,12 +1,15 @@
+"use client";
+
 import { useState } from "react";
-import { profile } from "../data";
+import Link from "next/link";
+import { profile } from "@/data";
 
 const links = [
-  { href: "#about", label: "About" },
-  { href: "#projects", label: "Projects" },
-  { href: "#skills", label: "Skills" },
-  { href: "#education", label: "Education" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#about", label: "About" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#education", label: "Education" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export default function Navbar() {
@@ -18,20 +21,20 @@ export default function Navbar() {
         className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4"
         aria-label="Main"
       >
-        <a href="#top" className="font-display text-lg font-bold tracking-tight">
+        <Link href="/#top" className="font-display text-lg font-bold tracking-tight">
           {profile.name}
           <span className="text-accent">.</span>
-        </a>
+        </Link>
 
         <ul className="hidden items-center gap-7 md:flex">
           {links.map((l, i) => (
             <li key={i}>
-              <a
+              <Link
                 href={l.href}
                 className="text-sm font-medium text-muted transition-colors hover:text-ink"
               >
                 {l.label}
-              </a>
+              </Link>
             </li>
           ))}
           <li>
@@ -70,13 +73,13 @@ export default function Navbar() {
         <ul className="border-t border-line bg-primary px-5 pb-5 pt-2 md:hidden">
           {links.map((l, i) => (
             <li key={i}>
-              <a
+              <Link
                 href={l.href}
                 onClick={() => setOpen(false)}
                 className="block py-3 text-base font-medium text-ink"
               >
                 {l.label}
-              </a>
+              </Link>
             </li>
           ))}
           <li className="pt-2">

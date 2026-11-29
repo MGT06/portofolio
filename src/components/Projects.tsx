@@ -1,9 +1,10 @@
-import { useCallback, useState } from "react";
-import { projects } from "../data";
+import Link from "next/link";
+import { projects } from "@/data";
+import type { Project } from "@/data";
+import { slugify } from "@/lib/slug";
 import SectionHeading from "./SectionHeading";
-import ProjectModal from "./ProjectModal";
 
-function ProjectCard({ project, index, onOpen }) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
     <article className="flex flex-col rounded-2xl border border-line bg-white p-6 transition-shadow hover:shadow-lg">
       <div className="flex items-center justify-between">
@@ -24,35 +25,29 @@ function ProjectCard({ project, index, onOpen }) {
         ))}
       </ul>
 
-      <button
-        type="button"
-        onClick={() => onOpen(project)}
+      <Link
+        href={`/projects/${slugify(project.title)}`}
         aria-label={`View details for ${project.title}`}
         className="mt-6 inline-flex w-fit items-center gap-2 rounded-lg bg-ink px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-accent"
       >
         View details
         <span aria-hidden="true">→</span>
-      </button>
+      </Link>
     </article>
   );
 }
 
 export default function Projects() {
-  const [active, setActive] = useState(null);
-  const close = useCallback(() => setActive(null), []);
-
   return (
     <section id="projects" className="bg-secondary/25">
       <div className="mx-auto max-w-5xl px-5 py-20">
         <SectionHeading eyebrow="Featured work" title="Selected projects" />
         <div className="grid gap-6 md:grid-cols-2">
           {projects.map((p, i) => (
-            <ProjectCard key={i} project={p} index={i} onOpen={setActive} />
+            <ProjectCard key={i} project={p} index={i} />
           ))}
         </div>
       </div>
-
-      {active && <ProjectModal project={active} onClose={close} />}
     </section>
   );
 }
